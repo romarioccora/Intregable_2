@@ -30,8 +30,8 @@ datos[['Precio','Cilindros','Kilometraje']] = imputer.fit_transform(
 )
 
 datos = datos.query('Precio > 0 and Cilindros > 0')
-# HISTOGRAMAS
 
+# HISTOGRAMAS
 fig, axes = plt.subplots(2, 2)
 
 axes[0, 0].hist(datos['Precio'], bins=30, edgecolor='black', color='steelblue')
@@ -64,10 +64,6 @@ plt.show()
 
 # PREPROCESAMIENTO
 
-
-from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import OneHotEncoder
-
 datos = datos.drop(['Nombre', 'Descripcion'], axis=1)
 
 num_cols = datos.select_dtypes(include=['int64', 'float64']).columns
@@ -89,7 +85,7 @@ datos = pd.concat([datos.reset_index(drop=True), encoded_df.reset_index(drop=Tru
 print(datos.head())
 
 
-
+# MODELO
 X = datos.drop('Precio', axis=1)
 y = datos['Precio']
 
@@ -104,6 +100,9 @@ scaler = MinMaxScaler()
 X_train = scaler.fit_transform(X_train)
 X_test = scaler.transform(X_test)
 
+print("normalizado")
+print(X_train[:5])
+
 X_train = pd.DataFrame(X_train, columns=X.columns)
 X_test = pd.DataFrame(X_test, columns=X.columns)
 
@@ -113,14 +112,22 @@ print(X_train.head())
 modelo = LinearRegression()
 modelo.fit(X_train, y_train)
 
+
 predicciones = modelo.predict(X_test)
 
-y_pred = modelo.predict(X_test)
+y_pred = predicciones
+
+print("Valores ")
+print(y_test.head())
+
+print("Predicciones ")
+print(y_pred[:5])
 
 print(y_test)     
 print(y_pred)     
 print(metrics.mean_absolute_error(y_test, y_pred))
 print(metrics.r2_score(y_test, y_pred))
+
 
 
 vector1 = np.array([1, 2, 3])
